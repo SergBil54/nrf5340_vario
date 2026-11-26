@@ -1,0 +1,2 @@
+osource "D:/NRF_prjetcts/nrf5340_vario/boards/shields/*/Kconfig.shield"
+osource "C:/ncs/v3.4.0/nrf/boards/shields/*/Kconfig.shield"

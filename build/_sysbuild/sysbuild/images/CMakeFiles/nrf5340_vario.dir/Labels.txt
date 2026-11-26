@@ -1,0 +1,13 @@
+# Target labels
+ nrf5340_vario
+# Source files and their labels
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/CMakeFiles/nrf5340_vario
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/CMakeFiles/nrf5340_vario.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/CMakeFiles/nrf5340_vario-complete.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-build.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-configure.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-download.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-install.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-mkdir.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-patch.rule
+D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-update.rule

@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/CMakeFiles/nrf5340_vario"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/CMakeFiles/nrf5340_vario.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/CMakeFiles/nrf5340_vario-complete.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-build.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-configure.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-download.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-install.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-mkdir.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-patch.rule"
+		},
+		{
+			"file" : "D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/nrf5340_vario-prefix/src/nrf5340_vario-stamp/nrf5340_vario-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"nrf5340_vario"
+		],
+		"name" : "nrf5340_vario"
+	}
+}

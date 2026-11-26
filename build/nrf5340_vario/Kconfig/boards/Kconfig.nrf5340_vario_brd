@@ -1,0 +1,2 @@
+# Load board Kconfig descriptions.
+osource "D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/Kconfig.nrf5340_vario_brd"

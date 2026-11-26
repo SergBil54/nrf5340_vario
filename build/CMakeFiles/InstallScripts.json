@@ -1,0 +1,15 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/NRF_prjetcts/nrf5340_vario/build/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/bootloader/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/firmware_loader/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/modules/mcuboot/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/boards/cmake_install.cmake",
+		"D:/NRF_prjetcts/nrf5340_vario/build/_sysbuild/sysbuild/images/soc/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

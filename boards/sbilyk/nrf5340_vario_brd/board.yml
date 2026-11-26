@@ -1,0 +1,9 @@
+board:
+  name: nrf5340_vario_brd
+  full_name: nrf5340_vario_brd
+  vendor: sbilyk
+  socs:
+  - name: nrf5340
+    variants:
+    - name: ns
+      cpucluster: cpuapp

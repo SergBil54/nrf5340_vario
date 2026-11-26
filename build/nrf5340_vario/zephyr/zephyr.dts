@@ -1,0 +1,1312 @@
+/dts-v1/;
+
+/* node '/' defined in zephyr\dts\common\skeleton.dtsi:9 */
+/ {
+	#address-cells = < 0x1 >;                       /* in zephyr\dts\common\skeleton.dtsi:10 */
+	#size-cells = < 0x1 >;                          /* in zephyr\dts\common\skeleton.dtsi:11 */
+	model = "custom_brd_3_4_0 (CPUAPP)";            /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:7 */
+	compatible = "sbilyk,nrf5340-vario-brd-cpuapp"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:8 */
+
+	/* node '/chosen' defined in zephyr\dts\common\skeleton.dtsi:13 */
+	chosen {
+		zephyr,entropy = &cryptocell;                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:38 */
+		zephyr,flash-controller = &flash_controller;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:39 */
+		zephyr,sram = &sram0_image;                   /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:11 */
+		zephyr,flash = &flash0;                       /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:12 */
+		zephyr,code-partition = &slot0_partition;     /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:13 */
+		zephyr,sram-secure-partition = &sram0_s;      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:14 */
+		zephyr,sram-non-secure-partition = &sram0_ns; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:15 */
+		zephyr,bt-hci = &bt_hci_ipc0;                 /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:16 */
+		nordic,802154-spinel-ipc = &ipc0;             /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:17 */
+		zephyr,ieee802154 = &ieee802154;              /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:18 */
+		zephyr,ipc_shm = &sram0_shared;               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-shared_sram.dtsi:11 */
+	};
+
+	/* node '/aliases' defined in zephyr\dts\common\skeleton.dtsi:15 */
+	aliases {
+		btn-up = &button0;       /* in ./vario_nrf5340_cpuapp.overlay:57 */
+		btn-enter = &button1;    /* in ./vario_nrf5340_cpuapp.overlay:58 */
+		btn-dwn = &button2;      /* in ./vario_nrf5340_cpuapp.overlay:59 */
+		sys-pwr = &pwrlock;      /* in ./vario_nrf5340_cpuapp.overlay:61 */
+		amp-pwr = &ampenable;    /* in ./vario_nrf5340_cpuapp.overlay:62 */
+		lcd-com = &lcdcom;       /* in ./vario_nrf5340_cpuapp.overlay:64 */
+		lcd-cs = &lcdcs;         /* in ./vario_nrf5340_cpuapp.overlay:65 */
+		gnss-reset = &gnssreset; /* in ./vario_nrf5340_cpuapp.overlay:67 */
+		gnss = &gnss_sim33;      /* in ./vario_nrf5340_cpuapp.overlay:68 */
+		watchdog0 = &wdt0;       /* in ./vario_nrf5340_cpuapp.overlay:70 */
+	};
+
+	/* node '/soc' defined in zephyr\dts\arm\armv8-m.dtsi:6 */
+	soc {
+		#address-cells = < 0x1 >;     /* in zephyr\dts\arm\armv8-m.dtsi:7 */
+		#size-cells = < 0x1 >;        /* in zephyr\dts\arm\armv8-m.dtsi:8 */
+		interrupt-parent = < &nvic >; /* in zephyr\dts\arm\armv8-m.dtsi:10 */
+		ranges;                       /* in zephyr\dts\arm\armv8-m.dtsi:11 */
+		compatible = "simple-bus";    /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:43 */
+
+		/* node '/soc/interrupt-controller@e000e100' defined in zephyr\dts\arm\armv8-m.dtsi:13 */
+		nvic: interrupt-controller@e000e100 {
+			#address-cells = < 0x1 >;            /* in zephyr\dts\arm\armv8-m.dtsi:14 */
+			compatible = "arm,v8m-nvic";         /* in zephyr\dts\arm\armv8-m.dtsi:15 */
+			reg = < 0xe000e100 0xc00 >;          /* in zephyr\dts\arm\armv8-m.dtsi:16 */
+			interrupt-controller;                /* in zephyr\dts\arm\armv8-m.dtsi:17 */
+			#interrupt-cells = < 0x2 >;          /* in zephyr\dts\arm\armv8-m.dtsi:18 */
+			arm,num-irq-priority-bits = < 0x3 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:152 */
+			phandle = < 0x1 >;                   /* in zephyr\dts\arm\armv8-m.dtsi:10 */
+		};
+
+		/* node '/soc/timer@e000e010' defined in zephyr\dts\arm\armv8-m.dtsi:21 */
+		systick: timer@e000e010 {
+			compatible = "arm,armv8m-systick"; /* in zephyr\dts\arm\armv8-m.dtsi:22 */
+			reg = < 0xe000e010 0x10 >;         /* in zephyr\dts\arm\armv8-m.dtsi:23 */
+			status = "disabled";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:157 */
+		};
+
+		/* node '/soc/ficr@ff0000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:45 */
+		ficr: ficr@ff0000 {
+			compatible = "nordic,nrf-ficr"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:46 */
+			reg = < 0xff0000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:47 */
+			#nordic,ficr-cells = < 0x1 >;   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:48 */
+			status = "okay";                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:49 */
+		};
+
+		/* node '/soc/uicr@ff8000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:52 */
+		uicr: uicr@ff8000 {
+			compatible = "nordic,nrf-uicr";   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:53 */
+			reg = < 0xff8000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:54 */
+			ranges = < 0x0 0xff8000 0x1000 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:55 */
+			status = "okay";                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:56 */
+			#address-cells = < 0x1 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:57 */
+			#size-cells = < 0x1 >;            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:58 */
+		};
+
+		/* node '/soc/memory@20000000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:61 */
+		sram0: memory@20000000 {
+			compatible = "mmio-sram";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:62 */
+			#address-cells = < 0x1 >;            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:63 */
+			#size-cells = < 0x1 >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:64 */
+			reg = < 0x20000000 0x80000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_qkaa.dtsi:11 */
+			ranges = < 0x0 0x20000000 0x80000 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_qkaa.dtsi:12 */
+
+			/* node '/soc/memory@20000000/sram@0' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:102 */
+			sram0_image: sram@0 {
+				reg = < 0x0 0x70000 >;        /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:104 */
+				ranges = < 0x0 0x0 0x70000 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:105 */
+				#address-cells = < 0x1 >;     /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:106 */
+				#size-cells = < 0x1 >;        /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:107 */
+
+				/* node '/soc/memory@20000000/sram@0/sram0_image@0' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:109 */
+				sram0_s: sram0_image@0 {
+					reg = < 0x0 0x40000 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:111 */
+				};
+
+				/* node '/soc/memory@20000000/sram@0/sram@2000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:114 */
+				sram0_offset_for_dfu: sram@2000 {
+					reg = < 0x2000 0x6e000 >;        /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:115 */
+					ranges = < 0x0 0x2000 0x6e000 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:116 */
+					#address-cells = < 0x1 >;        /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:117 */
+					#size-cells = < 0x1 >;           /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:118 */
+				};
+			};
+
+			/* node '/soc/memory@20000000/sram@40000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:126 */
+			sram0_ns: sram@40000 {
+				reg = < 0x40000 0x40000 >;        /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:128 */
+				ranges = < 0x0 0x40000 0x40000 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:129 */
+				#address-cells = < 0x1 >;         /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:130 */
+				#size-cells = < 0x1 >;            /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:131 */
+
+				/* node '/soc/memory@20000000/sram@40000/sram0_ns@0' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:133 */
+				sram0_ns_app: sram0_ns@0 {
+					reg = < 0x0 0x30000 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:135 */
+				};
+			};
+
+			/* node '/soc/memory@20000000/shared-sram@0' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-shared_sram.dtsi:16 */
+			sram0_dfu_shared: shared-sram@0 {
+				reg = < 0x0 0x2000 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-shared_sram.dtsi:17 */
+			};
+
+			/* node '/soc/memory@20000000/sram@70000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-shared_sram.dtsi:20 */
+			sram0_shared: sram@70000 {
+				reg = < 0x70000 0x10000 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-shared_sram.dtsi:22 */
+				phandle = < 0x11 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:9 */
+			};
+		};
+
+		/* node '/soc/peripheral@50000000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:67 */
+		peripheral@50000000 {
+			reg = < 0x50000000 0x10000000 >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:68 */
+			#address-cells = < 0x1 >;                      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:69 */
+			#size-cells = < 0x1 >;                         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:70 */
+			ranges = < 0x0 0x50000000 0x10000000 >,
+			         < 0x10000000 0x10000000 0x10000000 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:71 */
+
+			/* node '/soc/peripheral@50000000/dcnf@0' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:9 */
+			dcnf: dcnf@0 {
+				compatible = "nordic,nrf-dcnf"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:10 */
+				reg = < 0x0 0x1000 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:11 */
+				status = "okay";                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:12 */
+			};
+
+			/* node '/soc/peripheral@50000000/clock-controller@4000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:15 */
+			oscillators: clock-controller@4000 {
+				compatible = "nordic,nrf53-oscillators"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:16 */
+				reg = < 0x4000 0x1000 >;                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:17 */
+			};
+
+			/* node '/soc/peripheral@50000000/regulator@4000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:20 */
+			regulators: regulator@4000 {
+				compatible = "nordic,nrf53x-regulators"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:21 */
+				reg = < 0x4000 0x1000 >;                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:22 */
+				status = "okay";                         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:23 */
+				#address-cells = < 0x1 >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:24 */
+				#size-cells = < 0x1 >;                   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:25 */
+
+				/* node '/soc/peripheral@50000000/regulator@4000/regulator@4704' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:27 */
+				vregmain: regulator@4704 {
+					compatible = "nordic,nrf5x-regulator"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:28 */
+					reg = < 0x4704 0x1 >;                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:29 */
+					status = "okay";                       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:30 */
+					regulator-name = "VREGMAIN";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:31 */
+					regulator-initial-mode = < 0x0 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:32 */
+				};
+
+				/* node '/soc/peripheral@50000000/regulator@4000/regulator@4904' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:35 */
+				vregradio: regulator@4904 {
+					compatible = "nordic,nrf5x-regulator"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:36 */
+					reg = < 0x4904 0x1 >;                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:37 */
+					status = "okay";                       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:38 */
+					regulator-name = "VREGRADIO";          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:39 */
+					regulator-initial-mode = < 0x0 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:40 */
+				};
+
+				/* node '/soc/peripheral@50000000/regulator@4000/regulator@4b00' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:43 */
+				vregh: regulator@4b00 {
+					compatible = "nordic,nrf53x-regulator-hv"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:44 */
+					reg = < 0x4b00 0x44 >;                     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:45 */
+					status = "disabled";                       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:46 */
+					regulator-name = "VREGH";                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:47 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/clock@5000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:51 */
+			clock: clock@5000 {
+				compatible = "nordic,nrf-clock";     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:52 */
+				reg = < 0x5000 0x1000 >;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:53 */
+				interrupts = < 0x5 0x1 >;            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:54 */
+				status = "okay";                     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:55 */
+				hfclkaudio-frequency = < 0xbb8000 >; /* in ./vario_nrf5340_cpuapp.overlay:88 */
+			};
+
+			/* node '/soc/peripheral@50000000/power@5000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:58 */
+			power: power@5000 {
+				compatible = "nordic,nrf-power"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:59 */
+				reg = < 0x5000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:60 */
+				ranges = < 0x0 0x5000 0x1000 >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:61 */
+				interrupts = < 0x5 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:62 */
+				#address-cells = < 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:64 */
+				#size-cells = < 0x1 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:65 */
+				status = "okay";                 /* in ./vario_nrf5340_cpuapp.overlay:284 */
+
+				/* node '/soc/peripheral@50000000/power@5000/gpregret1@51c' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:67 */
+				gpregret1: gpregret1@51c {
+					#address-cells = < 0x1 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:68 */
+					#size-cells = < 0x1 >;              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:69 */
+					compatible = "nordic,nrf-gpregret"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:70 */
+					reg = < 0x51c 0x1 >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:71 */
+					status = "okay";                    /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:72 */
+				};
+
+				/* node '/soc/peripheral@50000000/power@5000/gpregret2@520' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:75 */
+				gpregret2: gpregret2@520 {
+					#address-cells = < 0x1 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:76 */
+					#size-cells = < 0x1 >;              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:77 */
+					compatible = "nordic,nrf-gpregret"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:78 */
+					reg = < 0x520 0x1 >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:79 */
+					status = "okay";                    /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:80 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/reset-controller@5000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:84 */
+			reset: reset-controller@5000 {
+				compatible = "nordic,nrf-reset"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:85 */
+				reg = < 0x5000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:86 */
+				status = "okay";                 /* in ./vario_nrf5340_cpuapp.overlay:288 */
+			};
+
+			/* node '/soc/peripheral@50000000/ctrlap@6000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:90 */
+			ctrlap: ctrlap@6000 {
+				compatible = "nordic,nrf-ctrlapperi"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:91 */
+				reg = < 0x6000 0x1000 >;              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:92 */
+				status = "okay";                      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:93 */
+			};
+
+			/* node '/soc/peripheral@50000000/i2c@8000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:96 */
+			i2c0: i2c@8000 {
+				compatible = "nordic,nrf-twim"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:102 */
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:103 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:104 */
+				reg = < 0x8000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:105 */
+				interrupts = < 0x8 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:106 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:107 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:108 */
+				zephyr,pm-device-runtime-auto;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:109 */
+			};
+
+			/* node '/soc/peripheral@50000000/spi@8000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:112 */
+			spi0: spi@8000 {
+				compatible = "nordic,nrf-spim"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:119 */
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:120 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:121 */
+				reg = < 0x8000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:122 */
+				interrupts = < 0x8 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:123 */
+				max-frequency = < 0x7a1200 >;   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:124 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:125 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:126 */
+			};
+
+			/* node '/soc/peripheral@50000000/uart@8000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:129 */
+			uart0: uart@8000 {
+				reg = < 0x8000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:131 */
+				interrupts = < 0x8 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:132 */
+				compatible = "nordic,nrf-uarte"; /* in ./vario_nrf5340_cpuapp.overlay:100 */
+				status = "okay";                 /* in ./vario_nrf5340_cpuapp.overlay:101 */
+				pinctrl-0 = < &uart0_default >;  /* in ./vario_nrf5340_cpuapp.overlay:102 */
+				pinctrl-1 = < &uart0_sleep >;    /* in ./vario_nrf5340_cpuapp.overlay:103 */
+				pinctrl-names = "default",
+				                "sleep";         /* in ./vario_nrf5340_cpuapp.overlay:104 */
+				current-speed = < 0x2580 >;      /* in ./vario_nrf5340_cpuapp.overlay:105 */
+				data-bits = < 0x8 >;             /* in ./vario_nrf5340_cpuapp.overlay:106 */
+				stop-bits = "1";                 /* in ./vario_nrf5340_cpuapp.overlay:107 */
+				parity = "none";                 /* in ./vario_nrf5340_cpuapp.overlay:108 */
+
+				/* node '/soc/peripheral@50000000/uart@8000/gnss-nmea-generic' defined in ./vario_nrf5340_cpuapp.overlay:110 */
+				gnss_sim33: gnss-nmea-generic {
+					compatible = "gnss-nmea-generic"; /* in ./vario_nrf5340_cpuapp.overlay:111 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/i2c@9000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:136 */
+			i2c1: i2c@9000 {
+				compatible = "nordic,nrf-twim"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:143 */
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:144 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:145 */
+				reg = < 0x9000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:146 */
+				interrupts = < 0x9 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:147 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:148 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:149 */
+				zephyr,pm-device-runtime-auto;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:150 */
+			};
+
+			/* node '/soc/peripheral@50000000/spi@9000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:153 */
+			spi1: spi@9000 {
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:161 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:162 */
+				reg = < 0x9000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:163 */
+				interrupts = < 0x9 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:164 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:166 */
+				compatible = "nordic,nrf-spim"; /* in ./vario_nrf5340_cpuapp.overlay:163 */
+				status = "okay";                /* in ./vario_nrf5340_cpuapp.overlay:164 */
+				pinctrl-0 = < &spi1_default >;  /* in ./vario_nrf5340_cpuapp.overlay:165 */
+				pinctrl-1 = < &spi1_sleep >;    /* in ./vario_nrf5340_cpuapp.overlay:166 */
+				pinctrl-names = "default",
+				                "sleep";        /* in ./vario_nrf5340_cpuapp.overlay:167 */
+				clock-frequency = < 0xf42400 >; /* in ./vario_nrf5340_cpuapp.overlay:168 */
+				max-frequency = < 0xf42400 >;   /* in ./vario_nrf5340_cpuapp.overlay:169 */
+			};
+
+			/* node '/soc/peripheral@50000000/uart@9000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:170 */
+			uart1: uart@9000 {
+				compatible = "nordic,nrf-uarte"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:171 */
+				reg = < 0x9000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:172 */
+				interrupts = < 0x9 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:173 */
+				status = "disabled";             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:174 */
+			};
+
+			/* node '/soc/peripheral@50000000/spi@a000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:177 */
+			spi4: spi@a000 {
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:179 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:180 */
+				reg = < 0xa000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:181 */
+				interrupts = < 0xa 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:182 */
+				max-frequency = < 0x1e84800 >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:183 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:184 */
+				rx-delay-supported;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:185 */
+				rx-delay = < 0x2 >;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:186 */
+				status = "okay";                /* in ./vario_nrf5340_cpuapp.overlay:174 */
+				compatible = "nordic,nrf-spim"; /* in ./vario_nrf5340_cpuapp.overlay:175 */
+				pinctrl-0 = < &spi4_default >;  /* in ./vario_nrf5340_cpuapp.overlay:176 */
+				pinctrl-1 = < &spi4_sleep >;    /* in ./vario_nrf5340_cpuapp.overlay:177 */
+				pinctrl-names = "default",
+				                "sleep";        /* in ./vario_nrf5340_cpuapp.overlay:178 */
+				cs-gpios = < &gpio0 0x12 0x1 >; /* in ./vario_nrf5340_cpuapp.overlay:180 */
+
+				/* node '/soc/peripheral@50000000/spi@a000/sdhc@0' defined in ./vario_nrf5340_cpuapp.overlay:182 */
+				sdhc0: sdhc@0 {
+					compatible = "zephyr,sdhc-spi-slot"; /* in ./vario_nrf5340_cpuapp.overlay:183 */
+					reg = < 0x0 >;                       /* in ./vario_nrf5340_cpuapp.overlay:184 */
+					status = "okay";                     /* in ./vario_nrf5340_cpuapp.overlay:185 */
+					spi-max-frequency = < 0x3d0900 >;    /* in ./vario_nrf5340_cpuapp.overlay:186 */
+
+					/* node '/soc/peripheral@50000000/spi@a000/sdhc@0/mmc' defined in ./vario_nrf5340_cpuapp.overlay:188 */
+					mmc {
+						compatible = "zephyr,sdmmc-disk"; /* in ./vario_nrf5340_cpuapp.overlay:189 */
+						disk-name = "sd";                 /* in ./vario_nrf5340_cpuapp.overlay:190 */
+						status = "okay";                  /* in ./vario_nrf5340_cpuapp.overlay:191 */
+					};
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/i2c@b000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:190 */
+			i2c2: i2c@b000 {
+				#address-cells = < 0x1 >;            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:198 */
+				#size-cells = < 0x0 >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:199 */
+				reg = < 0xb000 0x1000 >;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:200 */
+				interrupts = < 0xb 0x1 >;            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:201 */
+				easydma-maxcnt-bits = < 0x10 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:202 */
+				zephyr,pm-device-runtime-auto;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:204 */
+				compatible = "nordic,nrf-twim";      /* in ./vario_nrf5340_cpuapp.overlay:124 */
+				status = "okay";                     /* in ./vario_nrf5340_cpuapp.overlay:125 */
+				clock-frequency = < 0x61a80 >;       /* in ./vario_nrf5340_cpuapp.overlay:126 */
+				pinctrl-0 = < &i2c2_default >;       /* in ./vario_nrf5340_cpuapp.overlay:127 */
+				pinctrl-1 = < &i2c2_sleep >;         /* in ./vario_nrf5340_cpuapp.overlay:128 */
+				pinctrl-names = "default",
+				                "sleep";             /* in ./vario_nrf5340_cpuapp.overlay:129 */
+				zephyr,concat-buf-size = < 0x1000 >; /* in ./vario_nrf5340_cpuapp.overlay:130 */
+
+				/* node '/soc/peripheral@50000000/i2c@b000/bmi270@69' defined in ./vario_nrf5340_cpuapp.overlay:132 */
+				bmi270: bmi270@69 {
+					compatible = "bosch,bmi270";     /* in ./vario_nrf5340_cpuapp.overlay:133 */
+					reg = < 0x69 >;                  /* in ./vario_nrf5340_cpuapp.overlay:134 */
+					irq-gpios = < &gpio1 0x4 0x20 >,
+					            < &gpio1 0x8 0x20 >; /* in ./vario_nrf5340_cpuapp.overlay:135 */
+					status = "okay";                 /* in ./vario_nrf5340_cpuapp.overlay:138 */
+				};
+
+				/* node '/soc/peripheral@50000000/i2c@b000/bmm150@10' defined in ./vario_nrf5340_cpuapp.overlay:141 */
+				bmm150: bmm150@10 {
+					compatible = "bosch,bmm150"; /* in ./vario_nrf5340_cpuapp.overlay:142 */
+					reg = < 0x10 >;              /* in ./vario_nrf5340_cpuapp.overlay:143 */
+					status = "okay";             /* in ./vario_nrf5340_cpuapp.overlay:144 */
+				};
+
+				/* node '/soc/peripheral@50000000/i2c@b000/bmp390@76' defined in ./vario_nrf5340_cpuapp.overlay:147 */
+				bmp390: bmp390@76 {
+					compatible = "bosch,bmp390";      /* in ./vario_nrf5340_cpuapp.overlay:148 */
+					reg = < 0x76 >;                   /* in ./vario_nrf5340_cpuapp.overlay:149 */
+					status = "okay";                  /* in ./vario_nrf5340_cpuapp.overlay:150 */
+					odr = "25";                       /* in ./vario_nrf5340_cpuapp.overlay:154 */
+					osr-press = < 0x10 >;             /* in ./vario_nrf5340_cpuapp.overlay:155 */
+					osr-temp = < 0x2 >;               /* in ./vario_nrf5340_cpuapp.overlay:156 */
+					iir-filter = < 0x1 >;             /* in ./vario_nrf5340_cpuapp.overlay:157 */
+					int-gpios = < &gpio0 0x10 0x20 >; /* in ./vario_nrf5340_cpuapp.overlay:158 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/spi@b000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:207 */
+			spi2: spi@b000 {
+				compatible = "nordic,nrf-spim"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:214 */
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:215 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:216 */
+				reg = < 0xb000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:217 */
+				interrupts = < 0xb 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:218 */
+				max-frequency = < 0x7a1200 >;   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:219 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:220 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:221 */
+			};
+
+			/* node '/soc/peripheral@50000000/uart@b000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:224 */
+			uart2: uart@b000 {
+				compatible = "nordic,nrf-uarte"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:225 */
+				reg = < 0xb000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:226 */
+				interrupts = < 0xb 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:227 */
+				status = "disabled";             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:228 */
+			};
+
+			/* node '/soc/peripheral@50000000/i2c@c000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:231 */
+			i2c3: i2c@c000 {
+				compatible = "nordic,nrf-twim"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:238 */
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:239 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:240 */
+				reg = < 0xc000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:241 */
+				interrupts = < 0xc 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:242 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:243 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:244 */
+				zephyr,pm-device-runtime-auto;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:245 */
+			};
+
+			/* node '/soc/peripheral@50000000/spi@c000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:248 */
+			spi3: spi@c000 {
+				#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:256 */
+				#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:257 */
+				reg = < 0xc000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:258 */
+				interrupts = < 0xc 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:259 */
+				max-frequency = < 0x7a1200 >;   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:260 */
+				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:261 */
+				status = "okay";                /* in ./vario_nrf5340_cpuapp.overlay:198 */
+				compatible = "nordic,nrf-spim"; /* in ./vario_nrf5340_cpuapp.overlay:199 */
+				pinctrl-0 = < &spi3_default >;  /* in ./vario_nrf5340_cpuapp.overlay:200 */
+				pinctrl-1 = < &spi3_sleep >;    /* in ./vario_nrf5340_cpuapp.overlay:201 */
+				pinctrl-names = "default",
+				                "sleep";        /* in ./vario_nrf5340_cpuapp.overlay:202 */
+				cs-gpios = < &gpio1 0x9 0x1 >;  /* in ./vario_nrf5340_cpuapp.overlay:204 */
+
+				/* node '/soc/peripheral@50000000/spi@c000/gd25q127@0' defined in ./vario_nrf5340_cpuapp.overlay:206 */
+				gd25q127: gd25q127@0 {
+					compatible = "jedec,spi-nor";     /* in ./vario_nrf5340_cpuapp.overlay:207 */
+					reg = < 0x0 >;                    /* in ./vario_nrf5340_cpuapp.overlay:208 */
+					spi-max-frequency = < 0x7a1200 >; /* in ./vario_nrf5340_cpuapp.overlay:210 */
+					jedec-id = [ C8 40 18 ];          /* in ./vario_nrf5340_cpuapp.overlay:212 */
+					size = < 0x8000000 >;             /* in ./vario_nrf5340_cpuapp.overlay:213 */
+
+					/* node '/soc/peripheral@50000000/spi@c000/gd25q127@0/partitions' defined in ./vario_nrf5340_cpuapp.overlay:215 */
+					partitions {
+						compatible = "fixed-partitions"; /* in ./vario_nrf5340_cpuapp.overlay:216 */
+						#address-cells = < 0x1 >;        /* in ./vario_nrf5340_cpuapp.overlay:217 */
+						#size-cells = < 0x1 >;           /* in ./vario_nrf5340_cpuapp.overlay:218 */
+
+						/* node '/soc/peripheral@50000000/spi@c000/gd25q127@0/partitions/partition@0' defined in ./vario_nrf5340_cpuapp.overlay:220 */
+						lfs_partition: partition@0 {
+							label = "nand";          /* in ./vario_nrf5340_cpuapp.overlay:221 */
+							reg = < 0x0 0x1000000 >; /* in ./vario_nrf5340_cpuapp.overlay:222 */
+							phandle = < 0x13 >;      /* in ./vario_nrf5340_cpuapp.overlay:235 */
+						};
+					};
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/uart@c000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:265 */
+			uart3: uart@c000 {
+				compatible = "nordic,nrf-uarte"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:266 */
+				reg = < 0xc000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:267 */
+				interrupts = < 0xc 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:268 */
+				status = "disabled";             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:269 */
+			};
+
+			/* node '/soc/peripheral@50000000/adc@e000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:272 */
+			adc: adc@e000 {
+				compatible = "nordic,nrf-saadc"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:273 */
+				reg = < 0xe000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:274 */
+				interrupts = < 0xe 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:275 */
+				#io-channel-cells = < 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:277 */
+				zephyr,pm-device-runtime-auto;   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:278 */
+				status = "okay";                 /* in ./vario_nrf5340_cpuapp.overlay:268 */
+				#address-cells = < 0x1 >;        /* in ./vario_nrf5340_cpuapp.overlay:269 */
+				#size-cells = < 0x0 >;           /* in ./vario_nrf5340_cpuapp.overlay:270 */
+				phandle = < 0x14 >;              /* in ./vario_nrf5340_cpuapp.overlay:261 */
+
+				/* node '/soc/peripheral@50000000/adc@e000/channel@1' defined in ./vario_nrf5340_cpuapp.overlay:272 */
+				channel@1 {
+					reg = < 0x1 >;                         /* in ./vario_nrf5340_cpuapp.overlay:273 */
+					zephyr,gain = "ADC_GAIN_1_5";          /* in ./vario_nrf5340_cpuapp.overlay:274 */
+					zephyr,reference = "ADC_REF_INTERNAL"; /* in ./vario_nrf5340_cpuapp.overlay:275 */
+					zephyr,acquisition-time = < 0x0 >;     /* in ./vario_nrf5340_cpuapp.overlay:276 */
+					zephyr,input-positive = < 0x1 >;       /* in ./vario_nrf5340_cpuapp.overlay:277 */
+					zephyr,resolution = < 0xe >;           /* in ./vario_nrf5340_cpuapp.overlay:278 */
+					zephyr,oversampling = < 0x8 >;         /* in ./vario_nrf5340_cpuapp.overlay:279 */
+				};
+			};
+
+			/* node '/soc/peripheral@50000000/timer@f000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:281 */
+			timer0: timer@f000 {
+				compatible = "nordic,nrf-timer"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:282 */
+				status = "disabled";             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:283 */
+				reg = < 0xf000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:284 */
+				cc-num = < 0x6 >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:285 */
+				max-bit-width = < 0x20 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:286 */
+				interrupts = < 0xf 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:287 */
+				prescaler = < 0x0 >;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:288 */
+			};
+
+			/* node '/soc/peripheral@50000000/timer@10000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:291 */
+			timer1: timer@10000 {
+				compatible = "nordic,nrf-timer"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:292 */
+				status = "disabled";             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:293 */
+				reg = < 0x10000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:294 */
+				cc-num = < 0x6 >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:295 */
+				max-bit-width = < 0x20 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:296 */
+				interrupts = < 0x10 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:297 */
+				prescaler = < 0x0 >;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:298 */
+				phandle = < 0x10 >;              /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:42 */
+			};
+
+			/* node '/soc/peripheral@50000000/timer@11000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:301 */
+			timer2: timer@11000 {
+				compatible = "nordic,nrf-timer"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:302 */
+				status = "disabled";             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:303 */
+				reg = < 0x11000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:304 */
+				cc-num = < 0x6 >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:305 */
+				max-bit-width = < 0x20 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:306 */
+				interrupts = < 0x11 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:307 */
+				prescaler = < 0x0 >;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:308 */
+			};
+
+			/* node '/soc/peripheral@50000000/rtc@14000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:311 */
+			rtc0: rtc@14000 {
+				compatible = "nordic,nrf-rtc"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:312 */
+				reg = < 0x14000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:313 */
+				cc-num = < 0x4 >;              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:314 */
+				interrupts = < 0x14 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:315 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:316 */
+				clock-frequency = < 0x8000 >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:317 */
+				prescaler = < 0x1 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:318 */
+			};
+
+			/* node '/soc/peripheral@50000000/rtc@15000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:321 */
+			rtc1: rtc@15000 {
+				compatible = "nordic,nrf-rtc"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:322 */
+				reg = < 0x15000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:323 */
+				cc-num = < 0x4 >;              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:324 */
+				interrupts = < 0x15 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:325 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:326 */
+				clock-frequency = < 0x8000 >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:327 */
+				prescaler = < 0x1 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:328 */
+			};
+
+			/* node '/soc/peripheral@50000000/dppic@17000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:331 */
+			dppic0: dppic: dppic@17000 {
+				compatible = "nordic,nrf-dppic"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:332 */
+				reg = < 0x17000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:333 */
+				status = "okay";                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:334 */
+				channels = < 0x20 >;             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:335 */
+				groups = < 0x6 >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:336 */
+			};
+
+			/* node '/soc/peripheral@50000000/watchdog@18000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:339 */
+			wdt: wdt0: watchdog@18000 {
+				compatible = "nordic,nrf-wdt"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:340 */
+				reg = < 0x18000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:341 */
+				interrupts = < 0x18 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:342 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:343 */
+			};
+
+			/* node '/soc/peripheral@50000000/watchdog@19000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:346 */
+			wdt1: watchdog@19000 {
+				compatible = "nordic,nrf-wdt"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:347 */
+				reg = < 0x19000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:348 */
+				interrupts = < 0x19 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:349 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:350 */
+			};
+
+			/* node '/soc/peripheral@50000000/comparator@1a000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:353 */
+			comp: comparator@1a000 {
+				compatible = "nordic,nrf-comp"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:358 */
+				reg = < 0x1a000 0x1000 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:359 */
+				interrupts = < 0x1a 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:360 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:361 */
+			};
+
+			/* node '/soc/peripheral@50000000/egu@1b000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:364 */
+			egu0: egu@1b000 {
+				compatible = "nordic,nrf-egu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:365 */
+				reg = < 0x1b000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:366 */
+				interrupts = < 0x1b 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:367 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:368 */
+			};
+
+			/* node '/soc/peripheral@50000000/egu@1c000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:371 */
+			egu1: egu@1c000 {
+				compatible = "nordic,nrf-egu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:372 */
+				reg = < 0x1c000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:373 */
+				interrupts = < 0x1c 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:374 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:375 */
+			};
+
+			/* node '/soc/peripheral@50000000/egu@1d000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:378 */
+			egu2: egu@1d000 {
+				compatible = "nordic,nrf-egu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:379 */
+				reg = < 0x1d000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:380 */
+				interrupts = < 0x1d 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:381 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:382 */
+			};
+
+			/* node '/soc/peripheral@50000000/egu@1e000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:385 */
+			egu3: egu@1e000 {
+				compatible = "nordic,nrf-egu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:386 */
+				reg = < 0x1e000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:387 */
+				interrupts = < 0x1e 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:388 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:389 */
+			};
+
+			/* node '/soc/peripheral@50000000/egu@1f000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:392 */
+			egu4: egu@1f000 {
+				compatible = "nordic,nrf-egu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:393 */
+				reg = < 0x1f000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:394 */
+				interrupts = < 0x1f 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:395 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:396 */
+			};
+
+			/* node '/soc/peripheral@50000000/egu@20000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:399 */
+			egu5: egu@20000 {
+				compatible = "nordic,nrf-egu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:400 */
+				reg = < 0x20000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:401 */
+				interrupts = < 0x20 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:402 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:403 */
+			};
+
+			/* node '/soc/peripheral@50000000/pwm@21000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:406 */
+			pwm0: pwm@21000 {
+				compatible = "nordic,nrf-pwm"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:407 */
+				reg = < 0x21000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:408 */
+				interrupts = < 0x21 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:409 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:410 */
+				#pwm-cells = < 0x3 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:411 */
+			};
+
+			/* node '/soc/peripheral@50000000/pwm@22000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:414 */
+			pwm1: pwm@22000 {
+				compatible = "nordic,nrf-pwm"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:415 */
+				reg = < 0x22000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:416 */
+				interrupts = < 0x22 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:417 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:418 */
+				#pwm-cells = < 0x3 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:419 */
+			};
+
+			/* node '/soc/peripheral@50000000/pwm@23000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:422 */
+			pwm2: pwm@23000 {
+				compatible = "nordic,nrf-pwm"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:423 */
+				reg = < 0x23000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:424 */
+				interrupts = < 0x23 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:425 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:426 */
+				#pwm-cells = < 0x3 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:427 */
+			};
+
+			/* node '/soc/peripheral@50000000/pwm@24000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:430 */
+			pwm3: pwm@24000 {
+				compatible = "nordic,nrf-pwm"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:431 */
+				reg = < 0x24000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:432 */
+				interrupts = < 0x24 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:433 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:434 */
+				#pwm-cells = < 0x3 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:435 */
+			};
+
+			/* node '/soc/peripheral@50000000/pdm@26000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:438 */
+			pdm0: pdm@26000 {
+				compatible = "nordic,nrf-pdm"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:439 */
+				reg = < 0x26000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:440 */
+				interrupts = < 0x26 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:441 */
+				status = "disabled";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:442 */
+			};
+
+			/* node '/soc/peripheral@50000000/i2s@28000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:445 */
+			i2s0: i2s_tx: i2s@28000 {
+				#address-cells = < 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:447 */
+				#size-cells = < 0x0 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:448 */
+				reg = < 0x28000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:449 */
+				interrupts = < 0x28 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:450 */
+				status = "okay";               /* in ./vario_nrf5340_cpuapp.overlay:92 */
+				compatible = "nordic,nrf-i2s"; /* in ./vario_nrf5340_cpuapp.overlay:93 */
+				pinctrl-0 = < &i2s0_default >; /* in ./vario_nrf5340_cpuapp.overlay:94 */
+				pinctrl-names = "default";     /* in ./vario_nrf5340_cpuapp.overlay:95 */
+				clock-source = "ACLK";         /* in ./vario_nrf5340_cpuapp.overlay:96 */
+			};
+
+			/* node '/soc/peripheral@50000000/mbox@2a000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:454 */
+			mbox: ipc: mbox@2a000 {
+				compatible = "nordic,mbox-nrf-ipc",
+				             "nordic,nrf-ipc";      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:455 */
+				reg = < 0x2a000 0x1000 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:456 */
+				tx-mask = < 0xffff >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:457 */
+				rx-mask = < 0xffff >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:458 */
+				interrupts = < 0x2a 0x1 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:459 */
+				#mbox-cells = < 0x1 >;              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:460 */
+				status = "okay";                    /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:461 */
+				phandle = < 0x12 >;                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:10 */
+			};
+
+			/* node '/soc/peripheral@50000000/qspi@2b000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:464 */
+			qspi: qspi@2b000 {
+				compatible = "nordic,nrf-qspi";  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:465 */
+				#address-cells = < 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:466 */
+				#size-cells = < 0x0 >;           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:467 */
+				reg = < 0x2b000 0x1000 >,
+				      < 0x10000000 0x10000000 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:468 */
+				reg-names = "qspi",
+				            "qspi_mm";           /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:469 */
+				interrupts = < 0x2b 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:470 */
+				status = "disabled";             /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:471 */
+			};
+
+			/* node '/soc/peripheral@50000000/nfct@2d000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:474 */
+			nfct: nfct@2d000 {
+				compatible = "nordic,nrf-nfct"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:475 */
+				reg = < 0x2d000 0x1000 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:476 */
+				interrupts = < 0x2d 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:477 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:478 */
+			};
+
+			/* node '/soc/peripheral@50000000/mutex@30000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:481 */
+			mutex: mutex@30000 {
+				compatible = "nordic,nrf-mutex"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:482 */
+				reg = < 0x30000 0x1000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:483 */
+				status = "okay";                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:484 */
+			};
+
+			/* node '/soc/peripheral@50000000/qdec@33000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:487 */
+			qdec0: qdec@33000 {
+				compatible = "nordic,nrf-qdec"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:488 */
+				reg = < 0x33000 0x1000 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:489 */
+				interrupts = < 0x33 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:490 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:491 */
+			};
+
+			/* node '/soc/peripheral@50000000/qdec@34000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:494 */
+			qdec1: qdec@34000 {
+				compatible = "nordic,nrf-qdec"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:495 */
+				reg = < 0x34000 0x1000 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:496 */
+				interrupts = < 0x34 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:497 */
+				status = "disabled";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:498 */
+			};
+
+			/* node '/soc/peripheral@50000000/usbd@36000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:501 */
+			usbd: usbd@36000 {
+				compatible = "nordic,nrf-usbd"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:502 */
+				reg = < 0x36000 0x1000 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:503 */
+				interrupts = < 0x36 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:504 */
+				num-bidir-endpoints = < 0x1 >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:505 */
+				num-in-endpoints = < 0x7 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:506 */
+				num-out-endpoints = < 0x7 >;    /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:507 */
+				num-isoin-endpoints = < 0x1 >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:508 */
+				num-isoout-endpoints = < 0x1 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:509 */
+				status = "okay";                /* in ./vario_nrf5340_cpuapp.overlay:256 */
+			};
+
+			/* node '/soc/peripheral@50000000/regulator@37000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:513 */
+			usbreg: regulator@37000 {
+				compatible = "nordic,nrf-usbreg"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:514 */
+				reg = < 0x37000 0x1000 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:515 */
+				interrupts = < 0x37 0x1 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:516 */
+				status = "okay";                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:517 */
+			};
+
+			/* node '/soc/peripheral@50000000/kmu@39000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:520 */
+			kmu: kmu@39000 {
+				compatible = "nordic,nrf-kmu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:521 */
+				reg = < 0x39000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:522 */
+				interrupts = < 0x39 0x1 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:523 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:524 */
+			};
+
+			/* node '/soc/peripheral@50000000/vmc@81000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:527 */
+			vmc: vmc@81000 {
+				compatible = "nordic,nrf-vmc"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:528 */
+				reg = < 0x81000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:529 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:530 */
+			};
+
+			/* node '/soc/peripheral@50000000/gpio@842500' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:533 */
+			gpio0: gpio@842500 {
+				compatible = "nordic,nrf-gpio"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:534 */
+				gpio-controller;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:535 */
+				reg = < 0x842500 0x300 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:536 */
+				#gpio-cells = < 0x2 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:537 */
+				port = < 0x0 >;                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:539 */
+				gpiote-instance = < &gpiote >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:540 */
+				status = "okay";                /* in ./vario_nrf5340_cpuapp.overlay:79 */
+				phandle = < 0x8 >;              /* in ./vario_nrf5340_cpuapp.overlay:180 */
+			};
+
+			/* node '/soc/peripheral@50000000/gpio@842800' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:543 */
+			gpio1: gpio@842800 {
+				compatible = "nordic,nrf-gpio"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:544 */
+				gpio-controller;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:545 */
+				reg = < 0x842800 0x300 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:546 */
+				#gpio-cells = < 0x2 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:547 */
+				ngpios = < 0x10 >;              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:548 */
+				port = < 0x1 >;                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:550 */
+				gpiote-instance = < &gpiote >;  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:551 */
+				status = "okay";                /* in ./vario_nrf5340_cpuapp.overlay:83 */
+				phandle = < 0xb >;              /* in ./vario_nrf5340_cpuapp.overlay:135 */
+			};
+
+			/* node '/soc/peripheral@50000000/ieee802154' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:554 */
+			ieee802154: ieee802154 {
+				compatible = "nordic,nrf-ieee802154"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:555 */
+				status = "okay";                      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_nrf5340_cpuapp.dts:23 */
+			};
+		};
+
+		/* node '/soc/flash-controller@50039000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:80 */
+		flash_controller: flash-controller@50039000 {
+			compatible = "nordic,nrf53-flash-controller"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:81 */
+			reg = < 0x50039000 0x1000 >;                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:82 */
+			ranges;                                       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:83 */
+			partial-erase;                                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:84 */
+			#address-cells = < 0x1 >;                     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:85 */
+			#size-cells = < 0x1 >;                        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:86 */
+
+			/* node '/soc/flash-controller@50039000/flash@0' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:88 */
+			flash0: flash@0 {
+				compatible = "soc-nv-flash";   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:89 */
+				erase-block-size = < 0x1000 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:90 */
+				write-block-size = < 0x4 >;    /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:91 */
+				reg = < 0x0 0x100000 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:92 */
+				ranges = < 0x0 0x0 0x100000 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:93 */
+				status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:94 */
+				#address-cells = < 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:95 */
+				#size-cells = < 0x1 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:96 */
+
+				/* node '/soc/flash-controller@50039000/flash@0/partitions' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:16 */
+				partitions {
+					#address-cells = < 0x1 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:17 */
+					#size-cells = < 0x1 >;    /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:18 */
+					ranges;                   /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:19 */
+
+					/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@0' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:21 */
+					boot_partition: partition@0 {
+						compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:22 */
+						label = "mcuboot";                      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:23 */
+						reg = < 0x0 0x10000 >;                  /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:24 */
+					};
+
+					/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@10000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:27 */
+					slot0_partition: partition@10000 {
+						compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:28 */
+						label = "image-0";                      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:29 */
+						reg = < 0x10000 0x70000 >;              /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:30 */
+						#address-cells = < 0x1 >;               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:31 */
+						#size-cells = < 0x1 >;                  /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:32 */
+
+						/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@10000/partition@0' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:34 */
+						slot0_s_partition: partition@0 {
+							compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:35 */
+							label = "image-0-secure";               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:36 */
+							reg = < 0x0 0x40000 >;                  /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:37 */
+						};
+
+						/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@10000/partition@40000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:40 */
+						slot0_ns_partition: partition@40000 {
+							compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:41 */
+							label = "image-0-nonsecure";            /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:42 */
+							reg = < 0x40000 0x30000 >;              /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:43 */
+						};
+					};
+
+					/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@80000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:47 */
+					slot1_partition: partition@80000 {
+						compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:48 */
+						label = "image-1";                      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:49 */
+						reg = < 0x80000 0x70000 >;              /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:50 */
+						#address-cells = < 0x1 >;               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:51 */
+						#size-cells = < 0x1 >;                  /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:52 */
+
+						/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@80000/partition@0' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:54 */
+						slot1_s_partition: partition@0 {
+							compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:55 */
+							label = "image-1-secure";               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:56 */
+							reg = < 0x0 0x40000 >;                  /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:57 */
+						};
+
+						/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@80000/partition@40000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:60 */
+						slot1_ns_partition: partition@40000 {
+							compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:61 */
+							label = "image-1-nonsecure";            /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:62 */
+							reg = < 0x40000 0x30000 >;              /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:63 */
+						};
+					};
+
+					/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@f0000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:67 */
+					tfm_ps_partition: partition@f0000 {
+						compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:68 */
+						label = "tfm-ps";                       /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:69 */
+						reg = < 0xf0000 0x4000 >;               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:70 */
+					};
+
+					/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@f4000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:73 */
+					tfm_its_partition: partition@f4000 {
+						compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:74 */
+						label = "tfm-its";                      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:75 */
+						reg = < 0xf4000 0x2000 >;               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:76 */
+					};
+
+					/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@f6000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:79 */
+					tfm_otp_partition: partition@f6000 {
+						compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:80 */
+						label = "tfm-otp";                      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:81 */
+						reg = < 0xf6000 0x2000 >;               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:82 */
+					};
+
+					/* node '/soc/flash-controller@50039000/flash@0/partitions/partition@f8000' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:85 */
+					storage_partition: partition@f8000 {
+						compatible = "zephyr,mapped-partition"; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:86 */
+						label = "storage";                      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:87 */
+						reg = < 0xf8000 0x8000 >;               /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd_cpuapp-partitioning.dtsi:88 */
+					};
+				};
+			};
+		};
+
+		/* node '/soc/spu@50003000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:102 */
+		spu: spu@50003000 {
+			compatible = "nordic,nrf-spu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:103 */
+			reg = < 0x50003000 0x1000 >;   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:104 */
+			interrupts = < 0x3 0x1 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:105 */
+			status = "okay";               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:106 */
+		};
+
+		/* node '/soc/gpiote@5000d000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:114 */
+		gpiote: gpiote0: gpiote@5000d000 {
+			compatible = "nordic,nrf-gpiote"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:115 */
+			reg = < 0x5000d000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:116 */
+			interrupts = < 0xd 0x5 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:117 */
+			instance = < 0x0 >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:119 */
+			status = "okay";                  /* in ./vario_nrf5340_cpuapp.overlay:75 */
+			phandle = < 0xf >;                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_peripherals.dtsi:540 */
+		};
+
+		/* node '/soc/gpiote@4002f000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:123 */
+		gpiote1: gpiote@4002f000 {
+			compatible = "nordic,nrf-gpiote"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:124 */
+			reg = < 0x4002f000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:125 */
+			interrupts = < 0x2f 0x5 >;        /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:126 */
+			status = "disabled";              /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:127 */
+			instance = < 0x1 >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:128 */
+		};
+
+		/* node '/soc/crypto@50844000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:131 */
+		cryptocell: crypto@50844000 {
+			compatible = "arm,cryptocell-312"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:132 */
+			reg = < 0x50844000 0x1000 >,
+			      < 0x50845000 0x1000 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:133 */
+			reg-names = "wrapper",
+			            "core";                /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:134 */
+			interrupts = < 0x44 0x1 >;         /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:135 */
+			status = "okay";                   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:136 */
+		};
+	};
+
+	/* node '/pin-controller' defined in zephyr\dts\vendor\nordic\nrf_common.dtsi:26 */
+	pinctrl: pin-controller {
+		compatible = "nordic,nrf-pinctrl"; /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:31 */
+
+		/* node '/pin-controller/uart0_default' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:3 */
+		uart0_default: uart0_default {
+			phandle = < 0x2 >; /* in ./vario_nrf5340_cpuapp.overlay:102 */
+
+			/* node '/pin-controller/uart0_default/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:4 */
+			group1 {
+				psels = < 0x16 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:5 */
+			};
+
+			/* node '/pin-controller/uart0_default/group2' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:7 */
+			group2 {
+				psels = < 0x100001c >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:8 */
+				bias-pull-up;          /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:9 */
+			};
+		};
+
+		/* node '/pin-controller/uart0_sleep' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:13 */
+		uart0_sleep: uart0_sleep {
+			phandle = < 0x3 >; /* in ./vario_nrf5340_cpuapp.overlay:103 */
+
+			/* node '/pin-controller/uart0_sleep/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:14 */
+			group1 {
+				psels = < 0x16 >,
+				        < 0x100001c >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:15 */
+				low-power-enable;      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:17 */
+			};
+		};
+
+		/* node '/pin-controller/i2c2_default' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:22 */
+		i2c2_default: i2c2_default {
+			phandle = < 0x9 >; /* in ./vario_nrf5340_cpuapp.overlay:127 */
+
+			/* node '/pin-controller/i2c2_default/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:23 */
+			group1 {
+				psels = < 0xc00001a >,
+				        < 0xb000018 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:24 */
+			};
+		};
+
+		/* node '/pin-controller/i2c2_sleep' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:29 */
+		i2c2_sleep: i2c2_sleep {
+			phandle = < 0xa >; /* in ./vario_nrf5340_cpuapp.overlay:128 */
+
+			/* node '/pin-controller/i2c2_sleep/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:30 */
+			group1 {
+				psels = < 0xc00001a >,
+				        < 0xb000018 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:31 */
+				low-power-enable;      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:33 */
+			};
+		};
+
+		/* node '/pin-controller/i2s0_default' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:37 */
+		i2s0_default: i2s0_default {
+			phandle = < 0xe >; /* in ./vario_nrf5340_cpuapp.overlay:94 */
+
+			/* node '/pin-controller/i2s0_default/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:38 */
+			group1 {
+				psels = < 0xd000015 >,
+				        < 0xf000013 >,
+				        < 0x12000026 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:39 */
+			};
+		};
+
+		/* node '/pin-controller/i2s0_sleep' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:45 */
+		i2s0_sleep: i2s0_sleep {
+
+			/* node '/pin-controller/i2s0_sleep/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:46 */
+			group1 {
+				psels = < 0xd000015 >,
+				        < 0xf000013 >,
+				        < 0x12000026 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:47 */
+				low-power-enable;       /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:50 */
+			};
+		};
+
+		/* node '/pin-controller/spi1_default' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:54 */
+		spi1_default: spi1_default {
+			phandle = < 0x4 >; /* in ./vario_nrf5340_cpuapp.overlay:165 */
+
+			/* node '/pin-controller/spi1_default/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:55 */
+			group1 {
+				psels = < 0x4000009 >,
+				        < 0x500000a >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:56 */
+			};
+		};
+
+		/* node '/pin-controller/spi1_sleep' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:61 */
+		spi1_sleep: spi1_sleep {
+			phandle = < 0x5 >; /* in ./vario_nrf5340_cpuapp.overlay:166 */
+
+			/* node '/pin-controller/spi1_sleep/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:62 */
+			group1 {
+				psels = < 0x4000009 >,
+				        < 0x500000a >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:63 */
+				low-power-enable;      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:65 */
+			};
+		};
+
+		/* node '/pin-controller/spi4_default' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:69 */
+		spi4_default: spi4_default {
+			phandle = < 0x6 >; /* in ./vario_nrf5340_cpuapp.overlay:176 */
+
+			/* node '/pin-controller/spi4_default/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:70 */
+			group1 {
+				psels = < 0x400000f >,
+				        < 0x600000e >,
+				        < 0x5000011 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:71 */
+			};
+		};
+
+		/* node '/pin-controller/spi4_sleep' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:77 */
+		spi4_sleep: spi4_sleep {
+			phandle = < 0x7 >; /* in ./vario_nrf5340_cpuapp.overlay:177 */
+
+			/* node '/pin-controller/spi4_sleep/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:78 */
+			group1 {
+				psels = < 0x400000f >,
+				        < 0x600000e >,
+				        < 0x5000011 >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:79 */
+				low-power-enable;      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:82 */
+			};
+		};
+
+		/* node '/pin-controller/spi3_default' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:86 */
+		spi3_default: spi3_default {
+			phandle = < 0xc >; /* in ./vario_nrf5340_cpuapp.overlay:200 */
+
+			/* node '/pin-controller/spi3_default/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:87 */
+			group1 {
+				psels = < 0x4000025 >,
+				        < 0x5000027 >,
+				        < 0x600002f >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:88 */
+			};
+
+			/* node '/pin-controller/spi3_default/group2' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:92 */
+			group2 {
+				psels = < 0x600002f >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:93 */
+				bias-pull-up;          /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:94 */
+			};
+		};
+
+		/* node '/pin-controller/spi3_sleep' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:98 */
+		spi3_sleep: spi3_sleep {
+			phandle = < 0xd >; /* in ./vario_nrf5340_cpuapp.overlay:201 */
+
+			/* node '/pin-controller/spi3_sleep/group1' defined in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:99 */
+			group1 {
+				psels = < 0x4000025 >,
+				        < 0x5000027 >,
+				        < 0x600002f >; /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:100 */
+				low-power-enable;      /* in D:/NRF_prjetcts/nrf5340_vario/boards/sbilyk/nrf5340_vario_brd/nrf5340_vario_brd-pinctrl.dtsi:103 */
+			};
+		};
+	};
+
+	/* node '/entropy_bt_hci' defined in zephyr\dts\vendor\nordic\nrf_common.dtsi:34 */
+	rng_hci: entropy_bt_hci {
+		compatible = "zephyr,bt-hci-entropy"; /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:35 */
+		status = "okay";                      /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:148 */
+	};
+
+	/* node '/sw-pwm' defined in zephyr\dts\vendor\nordic\nrf_common.dtsi:39 */
+	sw_pwm: sw-pwm {
+		compatible = "nordic,nrf-sw-pwm"; /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:40 */
+		status = "disabled";              /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:41 */
+		generator = < &timer1 >;          /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:42 */
+		clock-prescaler = < 0x0 >;        /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:43 */
+		#pwm-cells = < 0x3 >;             /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:44 */
+	};
+
+	/* node '/clocks' defined in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:8 */
+	clocks {
+
+		/* node '/clocks/lfxo' defined in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:9 */
+		lfxo: lfxo {
+			compatible = "nordic,nrf53-lfxo"; /* in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:10 */
+			#clock-cells = < 0x0 >;           /* in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:11 */
+			clock-frequency = < 0x8000 >;     /* in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:12 */
+		};
+
+		/* node '/clocks/hfxo' defined in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:15 */
+		hfxo: hfxo {
+			compatible = "nordic,nrf53-hfxo"; /* in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:16 */
+			#clock-cells = < 0x0 >;           /* in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:17 */
+			clock-frequency = < 0x1e84800 >;  /* in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:18 */
+			startup-time-us = < 0x578 >;      /* in zephyr\dts\arm\nordic\nrf5340_clocks.dtsi:19 */
+		};
+	};
+
+	/* node '/cpus' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:13 */
+	cpus {
+		#address-cells = < 0x1 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:14 */
+		#size-cells = < 0x0 >;    /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:15 */
+
+		/* node '/cpus/cpu@0' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:17 */
+		cpu0: cpu@0 {
+			device_type = "cpu";            /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:18 */
+			compatible = "arm,cortex-m33f"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:19 */
+			reg = < 0x0 >;                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:20 */
+			#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:21 */
+			#size-cells = < 0x1 >;          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:22 */
+
+			/* node '/cpus/cpu@0/itm@e0000000' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:24 */
+			itm: itm@e0000000 {
+				compatible = "arm,armv8m-itm";     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:25 */
+				reg = < 0xe0000000 0x1000 >;       /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:26 */
+				swo-ref-frequency = < 0x3d09000 >; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:27 */
+			};
+
+			/* node '/cpus/cpu@0/mpu@e000ed90' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:30 */
+			mpu: mpu@e000ed90 {
+				compatible = "arm,armv8m-mpu"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:31 */
+				reg = < 0xe000ed90 0x40 >;     /* in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:32 */
+			};
+		};
+	};
+
+	/* node '/ipc' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp.dtsi:141 */
+	ipc {
+
+		/* node '/ipc/ipc0' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:7 */
+		ipc0: ipc0 {
+			compatible = "zephyr,ipc-openamp-static-vrings"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:8 */
+			memory-region = < &sram0_shared >;               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:9 */
+			mboxes = < &mbox 0x0 >,
+			         < &mbox 0x1 >;                          /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:10 */
+			mbox-names = "tx",
+			             "rx";                               /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:11 */
+			role = "host";                                   /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:12 */
+			status = "okay";                                 /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:13 */
+
+			/* node '/ipc/ipc0/bt_hci_ipc0' defined in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:15 */
+			bt_hci_ipc0: bt_hci_ipc0 {
+				compatible = "zephyr,bt-hci-ipc"; /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:16 */
+				status = "okay";                  /* in zephyr\dts\arm\nordic\nrf5340_cpuapp_ipc.dtsi:17 */
+			};
+		};
+	};
+
+	/* node '/buttons' defined in ./vario_nrf5340_cpuapp.overlay:8 */
+	buttons {
+		compatible = "gpio-keys"; /* in ./vario_nrf5340_cpuapp.overlay:9 */
+
+		/* node '/buttons/button_0' defined in ./vario_nrf5340_cpuapp.overlay:11 */
+		button0: button_0 {
+			gpios = < &gpio0 0x4 0x11 >; /* in ./vario_nrf5340_cpuapp.overlay:12 */
+			label = "button UP";         /* in ./vario_nrf5340_cpuapp.overlay:13 */
+		};
+
+		/* node '/buttons/button_1' defined in ./vario_nrf5340_cpuapp.overlay:16 */
+		button1: button_1 {
+			gpios = < &gpio1 0x0 0x11 >; /* in ./vario_nrf5340_cpuapp.overlay:17 */
+			label = "button ENTER";      /* in ./vario_nrf5340_cpuapp.overlay:18 */
+		};
+
+		/* node '/buttons/button_2' defined in ./vario_nrf5340_cpuapp.overlay:21 */
+		button2: button_2 {
+			gpios = < &gpio1 0x1 0x11 >; /* in ./vario_nrf5340_cpuapp.overlay:22 */
+			label = "button DOWN";       /* in ./vario_nrf5340_cpuapp.overlay:23 */
+		};
+	};
+
+	/* node '/pins' defined in ./vario_nrf5340_cpuapp.overlay:27 */
+	pins {
+		compatible = "gpio-leds"; /* in ./vario_nrf5340_cpuapp.overlay:28 */
+
+		/* node '/pins/amp_enable' defined in ./vario_nrf5340_cpuapp.overlay:30 */
+		ampenable: amp_enable {
+			gpios = < &gpio0 0x1b 0x0 >; /* in ./vario_nrf5340_cpuapp.overlay:31 */
+			label = "amplifaer power";   /* in ./vario_nrf5340_cpuapp.overlay:32 */
+		};
+
+		/* node '/pins/pwr_lock' defined in ./vario_nrf5340_cpuapp.overlay:35 */
+		pwrlock: pwr_lock {
+			gpios = < &gpio1 0x2 0x0 >; /* in ./vario_nrf5340_cpuapp.overlay:36 */
+			label = "system power";     /* in ./vario_nrf5340_cpuapp.overlay:37 */
+		};
+
+		/* node '/pins/lcd_com' defined in ./vario_nrf5340_cpuapp.overlay:40 */
+		lcdcom: lcd_com {
+			gpios = < &gpio0 0xc 0x0 >; /* in ./vario_nrf5340_cpuapp.overlay:41 */
+			label = "lcd com";          /* in ./vario_nrf5340_cpuapp.overlay:42 */
+		};
+
+		/* node '/pins/lcd_cs' defined in ./vario_nrf5340_cpuapp.overlay:45 */
+		lcdcs: lcd_cs {
+			gpios = < &gpio0 0xb 0x0 >; /* in ./vario_nrf5340_cpuapp.overlay:46 */
+			label = "lcd cs";           /* in ./vario_nrf5340_cpuapp.overlay:47 */
+		};
+
+		/* node '/pins/gnss_reset' defined in ./vario_nrf5340_cpuapp.overlay:50 */
+		gnssreset: gnss_reset {
+			gpios = < &gpio1 0xa 0x0 >; /* in ./vario_nrf5340_cpuapp.overlay:51 */
+			label = "gnss reset";       /* in ./vario_nrf5340_cpuapp.overlay:52 */
+		};
+	};
+
+	/* node '/fstab' defined in ./vario_nrf5340_cpuapp.overlay:229 */
+	fstab {
+		compatible = "zephyr,fstab"; /* in ./vario_nrf5340_cpuapp.overlay:230 */
+
+		/* node '/fstab/lfs' defined in ./vario_nrf5340_cpuapp.overlay:232 */
+		fstab_lfs: lfs {
+			compatible = "zephyr,fstab,littlefs"; /* in ./vario_nrf5340_cpuapp.overlay:233 */
+			mount-point = "/nand";                /* in ./vario_nrf5340_cpuapp.overlay:234 */
+			partition = < &lfs_partition >;       /* in ./vario_nrf5340_cpuapp.overlay:235 */
+			read-size = < 0x10 >;                 /* in ./vario_nrf5340_cpuapp.overlay:236 */
+			prog-size = < 0x10 >;                 /* in ./vario_nrf5340_cpuapp.overlay:237 */
+			cache-size = < 0x40 >;                /* in ./vario_nrf5340_cpuapp.overlay:238 */
+			lookahead-size = < 0x20 >;            /* in ./vario_nrf5340_cpuapp.overlay:239 */
+			block-cycles = < 0x200 >;             /* in ./vario_nrf5340_cpuapp.overlay:240 */
+			automount;                            /* in ./vario_nrf5340_cpuapp.overlay:241 */
+		};
+
+		/* node '/fstab/fat' defined in ./vario_nrf5340_cpuapp.overlay:245 */
+		fstab_fat: fat {
+			compatible = "zephyr,fstab,fat"; /* in ./vario_nrf5340_cpuapp.overlay:246 */
+			mount-point = "/sd";             /* in ./vario_nrf5340_cpuapp.overlay:247 */
+			disk = "SD";                     /* in ./vario_nrf5340_cpuapp.overlay:248 */
+			automount;                       /* in ./vario_nrf5340_cpuapp.overlay:249 */
+		};
+	};
+
+	/* node '/zephyr,user' defined in ./vario_nrf5340_cpuapp.overlay:260 */
+	zephyr,user {
+		io-channels = < &adc 0x1 >;             /* in ./vario_nrf5340_cpuapp.overlay:261 */
+		nand-wp-gpios = < &gpio0 0x1d 0x10 >;   /* in ./vario_nrf5340_cpuapp.overlay:262 */
+		nand-hold-gpios = < &gpio0 0x14 0x10 >; /* in ./vario_nrf5340_cpuapp.overlay:263 */
+	};
+};

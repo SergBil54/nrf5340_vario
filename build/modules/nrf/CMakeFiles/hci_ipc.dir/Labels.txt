@@ -1,0 +1,13 @@
+# Target labels
+ hci_ipc
+# Source files and their labels
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/CMakeFiles/hci_ipc
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/CMakeFiles/hci_ipc.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/CMakeFiles/hci_ipc-complete.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/hci_ipc-prefix/src/hci_ipc-stamp/hci_ipc-build.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/hci_ipc-prefix/src/hci_ipc-stamp/hci_ipc-configure.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/hci_ipc-prefix/src/hci_ipc-stamp/hci_ipc-download.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/hci_ipc-prefix/src/hci_ipc-stamp/hci_ipc-install.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/hci_ipc-prefix/src/hci_ipc-stamp/hci_ipc-mkdir.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/hci_ipc-prefix/src/hci_ipc-stamp/hci_ipc-patch.rule
+D:/NRF_prjetcts/nrf5340_vario/build/modules/nrf/hci_ipc-prefix/src/hci_ipc-stamp/hci_ipc-update.rule

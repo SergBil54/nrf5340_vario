@@ -1,0 +1,6 @@
+source "Kconfig.zephyr"
+
+#rsource "src"
+rsource "src/periphery/audio/Kconfig"
+rsource "src/periphery/modules/Kconfig"
+rsource "src/periphery/utils/Kconfig"

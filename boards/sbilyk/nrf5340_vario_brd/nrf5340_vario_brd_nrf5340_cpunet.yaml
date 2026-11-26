@@ -1,0 +1,10 @@
+identifier: nrf5340_vario_brd/nrf5340/cpunet
+name: custom_brd_3_4_0
+vendor: sbilyk
+type: mcu
+arch: arm
+ram: 64
+flash: 92
+toolchain:
+  - zephyr
+supported: []

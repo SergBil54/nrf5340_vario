@@ -1,0 +1,27 @@
+/dts-v1/;
+
+#include <nordic/nrf5340_cpuapp_qkaa.dtsi>
+#include "nrf5340_vario_brd-pinctrl.dtsi"
+
+/ {
+	model = "custom_brd_3_4_0 (CPUAPP)";
+	compatible = "sbilyk,nrf5340-vario-brd-cpuapp";
+
+	chosen {
+		zephyr,sram = &sram0_image;
+		zephyr,flash = &flash0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,sram-secure-partition = &sram0_s;
+		zephyr,sram-non-secure-partition = &sram0_ns;
+		zephyr,bt-hci = &bt_hci_ipc0;
+		nordic,802154-spinel-ipc = &ipc0;
+		zephyr,ieee802154 = &ieee802154;
+	};
+};
+
+&ieee802154 {
+	status = "okay";
+};
+
+#include "nrf5340_vario_brd_cpuapp-partitioning.dtsi"
+#include "nrf5340_vario_brd-shared_sram.dtsi"

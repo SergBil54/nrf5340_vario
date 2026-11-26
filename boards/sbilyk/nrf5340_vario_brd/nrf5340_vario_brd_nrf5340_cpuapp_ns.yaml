@@ -1,0 +1,10 @@
+identifier: nrf5340_vario_brd/nrf5340/cpuapp/ns
+name: custom_brd_3_4_0
+vendor: sbilyk
+type: mcu
+arch: arm
+ram: 192
+flash: 192
+toolchain:
+  - zephyr
+supported: []

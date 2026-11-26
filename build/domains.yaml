@@ -1,0 +1,10 @@
+default: nrf5340_vario
+build_dir: D:/NRF_prjetcts/nrf5340_vario/build
+domains:
+  - name: nrf5340_vario
+    build_dir: D:/NRF_prjetcts/nrf5340_vario/build/nrf5340_vario
+  - name: hci_ipc
+    build_dir: D:/NRF_prjetcts/nrf5340_vario/build/hci_ipc
+flash_order:
+  - hci_ipc
+  - nrf5340_vario

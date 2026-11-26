@@ -1,0 +1,22 @@
+{
+  "toolchainPath": "c:\\ncs\\toolchains\\dcbdc366a1",
+  "sdkPath": "c:\\ncs\\v3.4.0",
+  "board": "nrf5340_vario_brd/nrf5340/cpuapp",
+  "boardDir": "d:\\NRF_prjetcts\\nrf5340_vario\\boards\\sbilyk\\nrf5340_vario_brd",
+  "boardDirs": [
+    "d:\\NRF_prjetcts\\nrf5340_vario\\boards\\sbilyk\\nrf5340_vario_brd"
+  ],
+  "optimizations": "none",
+  "cmakeArgs": [],
+  "confFiles": [
+    "prj.conf"
+  ],
+  "buildDirectory": "build",
+  "kconfigFragments": [],
+  "snippets": [],
+  "dtcOverlays": [
+    "vario_nrf5340_cpuapp.overlay"
+  ],
+  "extraDtcOverlays": [],
+  "boardRoot": "d:\\NRF_prjetcts\\nrf5340_vario"
+}
